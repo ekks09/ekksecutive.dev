@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E12">
+  <meta name="description" content="KEN_CREATIONS — an open-world survival shooter by Emmanuel Kibet. Procedural highlands, drone waves, hitscan combat. Built from scratch on Three.js.">
+  <title>KEN_CREATIONS — Open-World Survival Shooter</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/ken-card.jpg">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-body">
+  <!-- ==================== RENDER SURFACE ==================== -->
+  <canvas id="game-canvas" aria-label="KEN_CREATIONS game view"></canvas>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <div class="hud" id="hud" hidden>
+    <!-- score / wave / accuracy (glass floater) -->
+    <div class="hud-panel hud-score glass">
+      <div class="hud-stat">
+        <span class="hud-stat-label">score</span>
+        <span class="hud-stat-value" id="hud-score">0</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-stat-label">wave</span>
+        <span class="hud-stat-value hud-cyan" id="hud-wave">1</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-stat-label">accuracy</span>
+        <span class="hud-stat-value hud-gold" id="hud-accuracy">—</span>
+      </div>
+    </div>
+
+    <!-- minimap radar (glass floater) -->
+    <div class="hud-panel hud-minimap glass">
+      <canvas id="minimap" width="176" height="176" aria-label="Radar minimap"></canvas>
+      <span class="minimap-n">N</span>
+    </div>
+
+    <!-- crosshair (spread opens with fire) -->
+    <div class="crosshair" id="crosshair" aria-hidden="true">
+      <span class="ch-dot"></span>
+      <span class="ch-line ch-top"></span>
+      <span class="ch-line ch-bottom"></span>
+      <span class="ch-line ch-left"></span>
+      <span class="ch-line ch-right"></span>
+    </div>
+    <div class="hitmarker" id="hitmarker" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- damage vignette -->
+    <div class="damage-vignette" id="damage-vignette" aria-hidden="true"></div>
+
+    <!-- wave banner -->
+    <div class="wave-banner" id="wave-banner" aria-hidden="true"></div>
+
+    <!-- health (glass pill) -->
+    <div class="hud-panel hud-health glass">
+      <span class="health-icon" aria-hidden="true">✚</span>
+      <div class="health-track">
+        <div class="health-fill" id="health-fill"></div>
+      </div>
+      <span class="health-num" id="health-num">100</span>
+    </div>
+
+    <!-- ammo -->
+    <div class="hud-panel hud-ammo">
+      <span class="ammo-count" id="ammo-count">30</span>
+      <span class="ammo-sep">/</span>
+      <span class="ammo-reserve" id="ammo-reserve">∞</span>
+      <span class="ammo-label" id="ammo-label">5.56 AUTO</span>
+    </div>
+
+    <!-- reload hint (glass pill) -->
+    <div class="reload-hint glass" id="reload-hint" hidden>press <kbd>R</kbd> to reload</div>
+
+    <!-- kill feed / event toast (glass) -->
+    <div class="game-toast glass" id="game-toast" hidden></div>
+  </div>
+
+  <!-- ==================== TITLE SCREEN ==================== -->
+  <div class="screen screen-title" id="screen-title">
+    <div class="title-vignette" aria-hidden="true"></div>
+    <div class="title-content">
+      <p class="title-kicker">a KEN_CREATIONS production</p>
+      <h1 class="title-logo">
+        <span class="logo-ken">KEN</span><span class="logo-underscore">_</span><span class="logo-cre">CREATIONS</span>
+      </h1>
+      <p class="title-tag">HIGHLANDS PROTOCOL — open-world survival</p>
+
+      <div class="title-actions">
+        <button class="btn-game btn-play" id="btn-start">
+          <span class="btn-play-icon">▶</span> DEPLOY
+        </button>
+        <a class="btn-game btn-quit" href="index.html">← back to portfolio</a>
+      </div>
+
+      <div class="title-meta glass">
+        <div class="meta-item">
+          <span class="meta-label">controls</span>
+          <span class="meta-value">WASD move · SHIFT sprint · SPACE jump · RMB aim · R reload · ESC pause</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">objective</span>
+          <span class="meta-value">survive drone waves · headshots one-shot · grab drops</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">personal best</span>
+          <span class="meta-value meta-gold" id="title-best">0</span>
+        </div>
+      </div>
+
+      <p class="title-hint" id="title-hint">keyboard + mouse required</p>
+    </div>
+  </div>
+
+  <!-- ==================== PAUSE OVERLAY ==================== -->
+  <div class="screen screen-modal" id="screen-pause" hidden>
+    <div class="modal glass">
+      <p class="modal-kicker">simulation halted</p>
+      <h2 class="modal-title">PAUSED</h2>
+      <div class="modal-actions">
+        <button class="btn-game btn-play" id="btn-resume">▶ RESUME</button>
+        <button class="btn-game btn-quit" id="btn-restart-pause">↺ RESTART</button>
+        <a class="btn-game btn-quit" href="index.html">← exit to portfolio</a>
+      </div>
+      <p class="modal-hint">press <kbd>ESC</kbd> to resume</p>
+    </div>
+  </div>
+
+  <!-- ==================== GAME OVER ==================== -->
+  <div class="screen screen-modal" id="screen-gameover" hidden>
+    <div class="modal glass modal-lost">
+      <p class="modal-kicker modal-kicker-red">connection terminated</p>
+      <h2 class="modal-title modal-title-lost">SIGNAL&nbsp;LOST</h2>
+      <div class="gameover-stats">
+        <div class="go-stat">
+          <span class="go-value" id="go-score">0</span>
+          <span class="go-label">final score</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-value hud-cyan" id="go-wave">1</span>
+          <span class="go-label">waves held</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-value hud-gold" id="go-kills">0</span>
+          <span class="go-label">kills</span>
+        </div>
+        <div class="go-stat">
+          <span class="go-value" id="go-accuracy">0%</span>
+          <span class="go-label">accuracy</span>
+        </div>
+      </div>
+      <p class="go-best" id="go-best"></p>
+      <div class="modal-actions">
+        <button class="btn-game btn-play" id="btn-retry">↺ REDEPLOY</button>
+        <a class="btn-game btn-quit" href="index.html">← exit to portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE WARNING ==================== -->
+  <div class="screen screen-modal" id="screen-mobile" hidden>
+    <div class="modal glass">
+      <p class="modal-kicker">hardware check</p>
+      <h2 class="modal-title">KEYBOARD + MOUSE<br>REQUIRED</h2>
+      <p class="modal-copy">KEN_CREATIONS is a pointer-lock desktop experience.
+        Visit from a laptop or desktop to deploy.</p>
+      <div class="modal-actions">
+        <a class="btn-game btn-quit" href="index.html">← back to portfolio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- pointer-lock blocked toast (glass) -->
+  <div class="pointer-toast glass" id="pointer-toast" hidden>
+    ⚠ click the battlefield to capture your mouse
+  </div>
+
+  <script type="module" src="js/ken-creations.js"></script>
+</body>
+</html>
