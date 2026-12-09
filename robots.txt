@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Concise machine-readable profile & case-study index
+# https://ekksecutive.dev/llms.txt
+
 Sitemap: https://ekksecutive.dev/sitemap.xml
