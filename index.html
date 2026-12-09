@@ -116,6 +116,74 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Fixed out-of-flow background sky: Blood Moon + drifting mist + night raptor -->
+  <div class="sky-stage" aria-hidden="true">
+    <div class="sky-fx">
+      <img class="sky-topo" src="assets/hero-backdrop.jpg" alt="" width="1584" height="672" fetchpriority="high" decoding="async">
+      <div class="sky-stars">
+        <i style="--sx:12%;--sy:14%;--so:.34"></i><i style="--sx:22%;--sy:9%;--so:.22"></i>
+        <i style="--sx:37%;--sy:18%;--so:.28"></i><i style="--sx:49%;--sy:8%;--so:.20"></i>
+        <i style="--sx:61%;--sy:15%;--so:.30"></i><i style="--sx:73%;--sy:7%;--so:.24"></i>
+        <i style="--sx:83%;--sy:30%;--so:.22"></i><i style="--sx:31%;--sy:31%;--so:.18"></i>
+      </div>
+
+      <div class="sky-mist mist-a"></div>
+      <div class="sky-mist mist-b"></div>
+
+      <div class="blood-moon-wrap" data-moon>
+        <div class="moon-halo"></div>
+        <svg class="blood-moon" viewBox="0 0 160 160" role="presentation">
+          <defs>
+            <radialGradient id="moon-body" cx="37%" cy="33%" r="74%">
+              <stop offset="0%" stop-color="#FCA5A5"/>
+              <stop offset="26%" stop-color="#F87171"/>
+              <stop offset="58%" stop-color="#DC2626"/>
+              <stop offset="84%" stop-color="#991B1B"/>
+              <stop offset="100%" stop-color="#5B1014"/>
+            </radialGradient>
+            <radialGradient id="moon-eclipse" cx="74%" cy="70%" r="66%">
+              <stop offset="0%" stop-color="#090C10" stop-opacity=".68"/>
+              <stop offset="55%" stop-color="#090C10" stop-opacity=".26"/>
+              <stop offset="100%" stop-color="#090C10" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="moon-clip"><circle cx="80" cy="80" r="62"/></clipPath>
+          </defs>
+          <circle cx="80" cy="80" r="62" fill="url(#moon-body)"/>
+          <g clip-path="url(#moon-clip)">
+            <ellipse cx="58" cy="52" rx="19" ry="13" fill="#7F1D1D" opacity=".30"/>
+            <ellipse cx="98" cy="44" rx="12" ry="9" fill="#7F1D1D" opacity=".26"/>
+            <ellipse cx="72" cy="92" rx="24" ry="16" fill="#450A0A" opacity=".26"/>
+            <ellipse cx="108" cy="86" rx="13" ry="15" fill="#450A0A" opacity=".30"/>
+            <ellipse cx="48" cy="108" rx="10" ry="8" fill="#7F1D1D" opacity=".28"/>
+            <circle cx="84" cy="66" r="6.5" fill="#991B1B" opacity=".38"/>
+            <circle cx="84" cy="66" r="6.5" fill="none" stroke="#FCA5A5" stroke-opacity=".14" stroke-width="1.4"/>
+            <circle cx="53" cy="76" r="4.5" fill="#991B1B" opacity=".35"/>
+            <circle cx="110" cy="61" r="4" fill="#FCA5A5" opacity=".12"/>
+            <circle cx="80" cy="80" r="62" fill="url(#moon-eclipse)"/>
+          </g>
+          <circle cx="80" cy="80" r="61.6" fill="none" stroke="#FCA5A5" stroke-opacity=".22" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="night-bird-flight" data-bird>
+        <div class="bird-bob">
+          <svg class="night-bird" viewBox="0 0 120 56" role="presentation">
+            <g class="wing wing-upper">
+              <path d="M62 27 C 51 19, 35 8, 11 6 C 20 12, 25 16, 19 18 C 25 19, 29 20, 26 22 C 38 23, 50 26, 62 30 Z"/>
+            </g>
+            <g class="wing wing-lower">
+              <path d="M62 29 C 51 37, 35 48, 11 50 C 20 44, 25 40, 19 38 C 25 37, 29 36, 26 34 C 38 33, 50 30, 62 26 Z"/>
+            </g>
+            <path class="bird-body" d="M43 28 L33 24.5 L37.5 28 L33 31.5 L44 30.5 C 52 26, 63 24.5, 71 25.5 C 74 23.5, 79 24, 82 26.8 L 77 28.6 C 70 31.8, 54 32, 43 28 Z"/>
+          </svg>
+        </div>
+      </div>
+
+    </div><!-- /.sky-fx -->
+    <div class="hero-scrim hero-scrim-main"></div>
+    <div class="hero-scrim hero-scrim-bottom"></div>
+  </div>
+
   <!-- ======================= TOP BAR: 1. CV · 2. HIRE ME · 3. GITHUB ======================= -->
   <header class="site-nav" id="site-nav">
     <div class="nav-inner">
@@ -169,72 +237,6 @@
   <main id="main">
     <!-- ======================= 1. HERO ======================= -->
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <!-- Ambient night sky: visible Blood Moon + drifting mist + gliding night raptor -->
-      <div class="sky-stage" aria-hidden="true">
-        <img class="sky-topo" src="assets/hero-backdrop.jpg" alt="" width="1584" height="672" fetchpriority="high" decoding="async">
-        <div class="sky-stars">
-          <i style="--sx:12%;--sy:14%;--so:.34"></i><i style="--sx:22%;--sy:9%;--so:.22"></i>
-          <i style="--sx:37%;--sy:18%;--so:.28"></i><i style="--sx:49%;--sy:8%;--so:.20"></i>
-          <i style="--sx:61%;--sy:15%;--so:.30"></i><i style="--sx:73%;--sy:7%;--so:.24"></i>
-          <i style="--sx:83%;--sy:30%;--so:.22"></i><i style="--sx:31%;--sy:31%;--so:.18"></i>
-        </div>
-
-        <div class="sky-mist mist-a"></div>
-        <div class="sky-mist mist-b"></div>
-
-        <div class="blood-moon-wrap" data-moon>
-          <div class="moon-halo"></div>
-          <svg class="blood-moon" viewBox="0 0 160 160" role="presentation">
-            <defs>
-              <radialGradient id="moon-body" cx="37%" cy="33%" r="74%">
-                <stop offset="0%" stop-color="#FCA5A5"/>
-                <stop offset="26%" stop-color="#F87171"/>
-                <stop offset="58%" stop-color="#DC2626"/>
-                <stop offset="84%" stop-color="#991B1B"/>
-                <stop offset="100%" stop-color="#5B1014"/>
-              </radialGradient>
-              <radialGradient id="moon-eclipse" cx="74%" cy="70%" r="66%">
-                <stop offset="0%" stop-color="#090C10" stop-opacity=".68"/>
-                <stop offset="55%" stop-color="#090C10" stop-opacity=".26"/>
-                <stop offset="100%" stop-color="#090C10" stop-opacity="0"/>
-              </radialGradient>
-              <clipPath id="moon-clip"><circle cx="80" cy="80" r="64"/></clipPath>
-            </defs>
-            <circle cx="80" cy="80" r="64" fill="url(#moon-body)"/>
-            <g clip-path="url(#moon-clip)">
-              <ellipse cx="58" cy="52" rx="19" ry="13" fill="#7F1D1D" opacity=".30"/>
-              <ellipse cx="98" cy="44" rx="12" ry="9" fill="#7F1D1D" opacity=".26"/>
-              <ellipse cx="72" cy="92" rx="24" ry="16" fill="#450A0A" opacity=".26"/>
-              <ellipse cx="108" cy="86" rx="13" ry="15" fill="#450A0A" opacity=".30"/>
-              <ellipse cx="48" cy="108" rx="10" ry="8" fill="#7F1D1D" opacity=".28"/>
-              <circle cx="84" cy="66" r="6.5" fill="#991B1B" opacity=".38"/>
-              <circle cx="84" cy="66" r="6.5" fill="none" stroke="#FCA5A5" stroke-opacity=".14" stroke-width="1.4"/>
-              <circle cx="53" cy="76" r="4.5" fill="#991B1B" opacity=".35"/>
-              <circle cx="110" cy="61" r="4" fill="#FCA5A5" opacity=".12"/>
-              <circle cx="80" cy="80" r="64" fill="url(#moon-eclipse)"/>
-            </g>
-            <circle cx="80" cy="80" r="63.5" fill="none" stroke="#F87171" stroke-opacity=".34" stroke-width="1"/>
-          </svg>
-        </div>
-
-        <div class="night-bird-flight" data-bird>
-          <div class="bird-bob">
-            <svg class="night-bird" viewBox="0 0 120 56" role="presentation">
-              <g class="wing wing-upper">
-                <path d="M62 27 C 51 19, 35 8, 11 6 C 20 12, 25 16, 19 18 C 25 19, 29 20, 26 22 C 38 23, 50 26, 62 30 Z"/>
-              </g>
-              <g class="wing wing-lower">
-                <path d="M62 29 C 51 37, 35 48, 11 50 C 20 44, 25 40, 19 38 C 25 37, 29 36, 26 34 C 38 33, 50 30, 62 26 Z"/>
-              </g>
-              <path class="bird-body" d="M43 28 L33 24.5 L37.5 28 L33 31.5 L44 30.5 C 52 26, 63 24.5, 71 25.5 C 74 23.5, 79 24, 82 26.8 L 77 28.6 C 70 31.8, 54 32, 43 28 Z"/>
-            </svg>
-          </div>
-        </div>
-
-        <div class="hero-scrim hero-scrim-main"></div>
-        <div class="hero-scrim hero-scrim-bottom"></div>
-      </div>
-
       <div class="hero-content">
         <div class="hero-grid">
           <div class="hero-main">
@@ -270,9 +272,7 @@
 
             <div class="hero-direct reveal" data-reveal aria-label="Direct hiring contact">
               <a href="mailto:kibetk800@gmail.com?subject=Opportunity%20for%20Emmanuel%20Kenneth%20Kibet">kibetk800@gmail.com</a>
-              <span aria-hidden="true">·</span>
               <a href="https://wa.me/254790433569?text=Hello%20Emmanuel%20%E2%80%94%20I%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" data-channel-wa>WhatsApp +254 790 433 569</a>
-              <span aria-hidden="true">·</span>
               <a href="tel:+254790433569">Call</a>
             </div>
 

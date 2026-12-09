@@ -121,24 +121,41 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* ---------------- Battery-aware ambient sky ----------------
-     Pause composited Blood Moon / mist / raptor animations whenever
-     the document is hidden or the hero sky plane is offscreen. */
+  /* ---------------- Battery-aware fixed background sky ----------------
+     The sky plane lives outside content flow (position: fixed; z-index: -1).
+     Once the hero scrolls away, fade sky FX with opacity only so lower
+     sections stay pure obsidian, and pause all moon / mist / raptor loops
+     whenever the sky is away, the tab is hidden or reduced motion is set. */
   var skyStage = document.querySelector(".sky-stage");
   var heroSec = document.getElementById("home");
   var heroInView = true;
   function syncSkyPause() {
     if (!skyStage) return;
-    skyStage.classList.toggle("is-paused", document.hidden || !heroInView || reduceMotion);
+    var away = !heroInView;
+    skyStage.classList.toggle("is-away", away);
+    skyStage.classList.toggle("is-paused", document.hidden || away || reduceMotion);
   }
   if (skyStage && heroSec && "IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       heroInView = entries[0].isIntersecting;
       syncSkyPause();
-    }, { threshold: 0.02 }).observe(heroSec);
+    }, { threshold: 0.16 }).observe(heroSec);
+  } else if (skyStage && heroSec) {
+    var skyTick = false;
+    var checkSkyBounds = function () {
+      skyTick = false;
+      var r = heroSec.getBoundingClientRect();
+      heroInView = r.bottom > window.innerHeight * 0.16 && r.top < window.innerHeight;
+      syncSkyPause();
+    };
+    window.addEventListener("scroll", function () {
+      if (!skyTick) { skyTick = true; requestAnimationFrame(checkSkyBounds); }
+    }, { passive: true });
+    checkSkyBounds();
   }
   document.addEventListener("visibilitychange", syncSkyPause);
   onMotionChange(syncSkyPause);
+  syncSkyPause();
 
   /* ---------------- Fail-open scroll reveal ---------------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
@@ -200,7 +217,7 @@
       if (links.classList.contains("is-open") && nav && !nav.contains(e.target)) closeMenu();
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 720) closeMenu();
+      if (window.innerWidth > 860) closeMenu();
     }, { passive: true });
   }
 
@@ -354,14 +371,47 @@
       var flowTimer = null;
       var swapTimer = null;
 
-      measureLabTracks = function () {
-        if (!track) return;
-        var w = track.clientWidth;
-        if (w > 0) {
-          lanes.forEach(function (lane) {
-            lane.style.setProperty("--packet-x", (w + 34) + "px");
-          });
+      /* Keep readout height equal to the tallest stage copy so hover, focus,
+         click or scroll-linked stage advances never shift downstream layout
+         (which would otherwise move hash targets mid-smooth-scroll). */
+      var lastReadoutH = 0;
+      function measureReadout() {
+        if (!readout || !tagEl || !textEl || !steps.length || activeIndex !== 0) return;
+        var box = readout.getBoundingClientRect();
+        if (box.width <= 0) return;
+        var host = readout.parentElement || lab;
+        if (!host) return;
+        var probe = readout.cloneNode(true);
+        probe.removeAttribute("id");
+        probe.classList.remove("is-swapping");
+        probe.setAttribute("aria-hidden", "true");
+        probe.style.cssText = "position:absolute;left:-9999px;top:0;width:" + box.width.toFixed(2) + "px;" +
+          "min-height:0;height:auto;margin:0;opacity:0;visibility:hidden;pointer-events:none;transform:none;transition:none;";
+        var pTag = probe.querySelector("[data-flow-tag]");
+        var pText = probe.querySelector("[data-flow-text]");
+        host.appendChild(probe);
+        var maxH = 0;
+        steps.forEach(function (s) {
+          if (pTag) pTag.textContent = s.tag || "";
+          if (pText) pText.textContent = s.text || "";
+          maxH = Math.max(maxH, probe.offsetHeight);
+        });
+        probe.remove();
+        if (maxH > 0 && Math.abs(maxH - lastReadoutH) >= 1) {
+          lastReadoutH = maxH;
+          readout.style.minHeight = Math.ceil(maxH) + "px";
         }
+      }
+      measureLabTracks = function () {
+        if (track) {
+          var w = track.clientWidth;
+          if (w > 0) {
+            lanes.forEach(function (lane) {
+              lane.style.setProperty("--packet-x", (w + 34) + "px");
+            });
+          }
+        }
+        measureReadout();
       };
       measureLabTracks();
       if ("ResizeObserver" in window && track) {
@@ -416,7 +466,11 @@
       nodes.forEach(function (node, i) {
         node.addEventListener("click", function () { setStage(i, true); pulseFlow(2600); });
         node.addEventListener("focus", function () { setStage(i, true); pulseFlow(2200); });
-        node.addEventListener("pointerenter", function () { setStage(i, true); pulseFlow(1800); });
+        node.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "touch") return; // taps use click
+          setStage(i, true);
+          pulseFlow(1800);
+        });
       });
 
       if (card) {

@@ -30,9 +30,9 @@ footer, sitemap and profile index.
 ## Files & structure
 
 ```
-index.html                       Hero (Blood Moon + night bird) · #projects (1→2→3 + follow-ups) · #hire-me · #code
+index.html                       Fixed body-level sky (Blood Moon + night bird) · Hero · #projects (1→2→3 + follow-ups) · #hire-me · #code
 css/style.css                    @layer reset · tokens · base · layout · components · sky-motion · motion · responsive · overrides
-js/script.js                     Nav/reveal · sky pause · ARIA tabs · packet buses · drawers · micro-visuals · presets · copy · mailto
+js/script.js                     Nav/reveal · sky away-fade & pause · ARIA tabs · packet buses · drawers · micro-visuals · presets · copy · mailto
 llms.txt                         Concise machine-readable profile, verified case-study specs & ordered primary links
 assets/Emmanuel-Kenneth-Kibet-CV.pdf  Current CV (previewed from primary CTA #1; downloadable in #hire-me)
 assets/hero-backdrop.jpg         Faint topographic sky texture blended into #090C10
@@ -88,18 +88,35 @@ prose, monospace reserved for indexes, code identifiers and compact metadata —
   `999px` only for chips, tags, badges and status pills.
 - **Disciplined glass:** only the fixed top bar, mobile menu and toast use backdrop blur;
   scrolling cards, profile band, case labs, contact cards, repo index and form inputs are solid.
-- **Blood Moon (upper-right sky):** cratered inline-SVG lunar disc (`#FCA5A5 → #F87171 → #DC2626
-  → #7F1D1D` with eclipse terminator shading), soft radial crimson/red-amber halo (`moon-halo`),
-  `translate3d` drift (`26s`) and opacity/scale halo breathing (`11s`). Desktop places the profile
-  card beneath the disc; ≤860px layouts reserve a dedicated top sky band above the heading.
-- **Night raptor silhouette:** dark inline-SVG raptor (`#030507` with a faint ember rim) gliding
-  across the upper/mid sky via `translate3d` + slight bank `rotate` and edge `opacity` fades
-  (`36s`), gentle altitude bob (`7.5s`) and long-glide wing flex (`6.8s`, separate upper/lower
+- **Fixed out-of-flow background sky:** `.sky-stage` is a direct `<body>` child with
+  `position: fixed; inset: 0; z-index: -1; pointer-events: none`. `html` paints the `#090C10`
+  canvas while `body` stays transparent so the negative-z sky renders above the canvas and
+  below content. It never enters page flow: no mobile sky-band spacer and `margin-top: 0`
+  on `.hero-aside`.
+- **Blood Moon (top-right corner):** cratered/maria inline-SVG lunar disc (`#FECACA → #F87171
+  → #DC2626 → #991B1B → #3F0A10` with terminator limb shading), soft radial crimson/red-amber
+  halo (`moon-halo`), `translate3d` drift (`26s`) and opacity/scale halo breathing (`11s`),
+  sized with `clamp()` per breakpoint so no heading, summary, contact link or CTA glyph box
+  intersects the disc at any viewport from 320px upward.
+- **Night raptor silhouette:** dark inline-SVG raptor (`#020407` with a faint ember rim) gliding
+  across the upper sky via `translate3d` + slight bank `rotate` and edge `opacity` fades
+  (`30s`), gentle altitude bob (`7.5s`) and long-glide wing flex (`6.8s`, separate upper/lower
   wing groups using `transform` only). Two low-opacity mist wisps drift across the same plane.
-- **Readability & power:** dark gradient scrims keep prose on near-solid `#090C10` without hiding
-  the moon; JS adds `.is-paused` to `.sky-stage` when the hero leaves the viewport or the tab is
-  hidden (`animation-play-state: paused`). Every `@keyframes` rule animates only `transform`
-  and/or `opacity`.
+- **Readability & power:** layered dark scrims keep prose on near-solid `#090C10`; when the
+  hero scrolls away, JS adds `.is-away` (fades `.sky-fx` to `opacity: 0` so lower sections stay
+  pure obsidian) and `.is-paused` (`animation-play-state: paused`, also when the tab is hidden).
+  Every `@keyframes` rule animates only `transform` and/or `opacity`.
+- **Split-pane & narrow layout:** shrink-safe `minmax(0, 1fr)` grid tracks, `flex-wrap: wrap`
+  with explicit `gap`, `clamp()` type sizing, and intrinsic `auto-fit minmax(min(100%, …), 1fr)`
+  grids for ML tiles, QA gates, follow-ups and form fields. Breakpoints: left rail `<1340px`,
+  stacked Hire hub / 2-up credentials `≤1120px`, single-column hero & case cards `≤1080px`,
+  stacked repo rows `≤920px`, solid scrollable drawer nav `≤860px`, stacked flow steps (with
+  live packet rail) & 16px inputs `≤640px`, wrapped preset grid `≤520px`, compact `≤400px`.
+  Scroll cue renders only on `≥1081px` wide / `≥860px` tall viewports. A single
+  `scroll-margin-top: calc(var(--nav-h) + 16px)` mechanism (no duplicate `scroll-padding-top`)
+  keeps both hash jumps and `scrollIntoView` clear of the fixed header. Each flow readout
+  reserves the tallest stage copy via an offscreen width-matched probe so hover, focus, click
+  or scroll-linked stage advances never shift downstream targets mid-scroll.
 - **Reduced motion & no-JS:** `prefers-reduced-motion: reduce` stops all drift, glide, wing,
   packet and sweep loops, showing a static Blood Moon and a static mid-sky raptor while tabs,
   drawers and copy/preset controls remain fully usable. `.no-js` reveals all content, both tab
