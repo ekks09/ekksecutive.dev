@@ -1,0 +1,12 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Optional local tooling (not required to run or deploy this site)
+node_modules/
+package-lock.json
+.playwright-cli/
+*.log

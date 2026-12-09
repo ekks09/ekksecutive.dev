@@ -1,0 +1,41 @@
+# Emmanuel Kenneth Kibet — ekksecutive.dev
+
+> Emmanuel Kenneth Kibet is a Full-Stack, AI & Machine Learning and systems engineer based in Uthiru, Nairobi, Kenya (EAT / UTC+3). BSc Computer Science, Second Class Honours Upper Division, Karatina University (Aug 2022 – Nov 2026). Builds relational backends, state-machine and webhook-safe payment systems, and speech, dense-vector retrieval & CNN machine-learning pipelines. Open to Full-Stack/Backend, AI & ML Systems, and Fintech/API roles (Nairobi hybrid or remote).
+
+## Primary links (in portfolio priority order)
+1. CV (preview / PDF): https://ekksecutive.dev/assets/Emmanuel-Kenneth-Kibet-CV.pdf
+2. Hire Me / direct outreach: https://ekksecutive.dev/#hire-me
+   - Email: kibetk800@gmail.com (mailto:kibetk800@gmail.com)
+   - WhatsApp: +254 790 433 569 — https://wa.me/254790433569
+   - Phone: tel:+254790433569
+3. GitHub repository: https://github.com/ekks09/ekksecutive.dev (profile: https://github.com/ekks09)
+
+Additional portfolio sections: Featured Systems (https://ekksecutive.dev/#projects) and GitHub & Code Proof (https://ekksecutive.dev/#code).
+
+## Lead case studies (1 → 2 → 3 order)
+1. VAYUMA — https://github.com/ekks09/VAYUMA (app root: `VAYUMA_8/vayuma/`)
+   - Multi-role agribusiness platform & installable EN/SW PWA across 19 stakeholder roles; PHP + relational MySQL with `INFORMATION_SCHEMA`-guarded migrations (`database/migrations/*`) and composite scale indexes (`2026_12_db_indexes_for_scale.sql`).
+   - Payment orchestration: Safaricom Daraja PayBill STK Push (`mpesa_stkpush.php` → `mpesa_callback.php`) for orders & memberships, plus Paystack recurring plans (`lib/paystack*`, `paystack_subscription_webhook.php`, `includes/payment_gate.php`).
+   - Integrity: single pending STK per order, MSISDN normalization (`2547…`/`2541…`), callback amount compared to stored order, receipt stored as `transaction_reference`, duplicate paid callbacks no-op; `payment_events` audit/dedupe, `subscription_status_history`, and `user_subscriptions.payment_provider` guard preventing one gateway's webhook from overwriting another's active subscription. Staging rollout; no fabricated production metrics.
+
+2. M-Biashara (`loan-platform`) — https://github.com/ekks09/loan-platform
+   - Short-term Kenyan lending & ledger state engine: Django 5 + Django REST Framework + installable PWA; controlled staging with live money disabled.
+   - Onboarding & signed access: normalized Kenyan phone, National ID & consent; staff document access via short-lived signed URLs with view audit logging.
+   - State & pricing: KES 100–60,000 principal; versioned six-band marginal fee schedule (`2026-10-draft`, 900–1200 bps, KES 45 min, whole-KES truncation) guarded by a Django system check and `FEE_COLLECTION_APPROVED`; explicit `ALLOWED_TRANSITIONS` in `Backend/loans/models.py` & `Backend/payments/models.py` (Loan: PENDING → APPROVED → DISBURSEMENT_PENDING → DISBURSED → REVERSED; EXPIRED/REJECTED/CANCELLED/FAILED; 48h offer TTL via `expire_offers`; immutable `PaymentEvent`; `Transfer.UNKNOWN` reconciliation before retry, ≤5 attempts).
+   - Webhooks & double-entry ledger (`Backend/payments/webhook.py`, `Backend/payments/services.py`, `docs/PAYMENT_VERIFICATION.md`): raw-body HMAC-SHA512 verified before JSON parse, 256 KB body cap, `WebhookEvent` keyed by `sha256(raw_body)` for idempotent retries, provider API re-verification with exact reference/KES/amount match, `(provider, provider_reference)` index for the 30s ack window, `replay_webhooks` on 500 retry. `post_journal` rejects unbalanced groups: collection DR `PROVIDER_CLEARING` / CR `PLATFORM_REVENUE`; disbursement DR `LOAN_RECEIVABLE` / CR `PROVIDER_CLEARING`; transfer reversal DR `PROVIDER_CLEARING` / CR `LOAN_RECEIVABLE`; refund DR `PLATFORM_REVENUE` / CR `PROVIDER_CLEARING`. Fail-closed boot checks on keys, mode & `LEGAL_TERMS_APPROVED`; tests in `Backend/payments/tests/*` and `Backend/loans/tests/*`.
+
+3. Smart Classroom AI (ORIS) + ML/CV & Evaluation
+   - Repos: https://github.com/ekks09/Classroom-AI (static web client + README Colab/ngrok runbook + `render.yaml`) and https://github.com/ekks09/smart-classroom-ui (Next.js 14 / TypeScript / Tailwind / Socket.IO).
+   - Pipeline: live Socket.IO lecture audio + document uploads (PDF/DOCX/PPTX/TXT/MD) → Whisper ASR transcripts & document chunks → dense embeddings in PostgreSQL `pgvector` → top-k lecture-scoped context → grounded Qwen 2.5 streaming answers (`/api/ask/stream`) & generated MCQ quizzes with history.
+   - Reliability: FastAPI binds while Qwen loads in a background thread with `/api/health`; JWT + bcrypt + student/teacher/admin RBAC; `?mock=1` offline client mode when the Colab/ngrok tunnel is down. Colab backend (`Classroom_Backend.ipynb`) available for live walkthrough.
+   - TensorFlow CNN (Colab + lightweight interactive inference): convolution/ReLU/pooling feature extraction → softmax image classification (walkthrough on request).
+   - CloudFactory (AI model training & evaluation): image annotation & data labelling, LLM rubric evaluation, prompt engineering, dataset QA & consensus review.
+
+## Additional builds & experience
+- Mboka — private FastAPI + managed PostgreSQL worker-matching backend (profiles, jobs, match state, REST boundaries); code walkthrough available on a call.
+- Streamly — https://github.com/ekks09/Streamly — Streamlit + LangChain + OpenAI developer copilot with session-state conversational memory and docs-grounded widget snippets.
+- ICT Authority of Kenya — ICT Intern (5 May – 31 Jul 2025): first-line end-user support, workstation configuration & preventive maintenance, Cisco Packet Tracer VLAN/routing labs, internal Leave Management System development & testing, incident documentation.
+
+## Verification notes
+- Claims are grounded in the current CV and public repository source/docs; no guessed social profiles, uptime percentages, model accuracies or latency benchmarks are published. Staging systems remain gated on legal, security and end-to-end provider sign-off.
+- Standalone experimental WebGL files retained in the repository are intentionally unlinked from the portfolio and excluded from this profile index.
