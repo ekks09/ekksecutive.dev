@@ -1,16 +1,18 @@
 # Emmanuel Kenneth Kibet — ekksecutive.dev
 
-> Full-Stack, Fintech & AI/ML Engineer based in Uthiru, Nairobi, Kenya (EAT / UTC+3). BSc Computer Science, Second Class Upper, Karatina University (Aug 2022 – Nov 2026). Builds relational backends, state-machine and webhook-safe payment systems, and speech, dense-vector retrieval & CNN machine-learning pipelines. Open to Full-Stack/Backend, AI & ML Systems, and Fintech/API roles (Nairobi hybrid or remote).
+> Emmanuel Kenneth Kibet is a Full-Stack, AI & Machine Learning and systems engineer based in Uthiru, Nairobi, Kenya (EAT / UTC+3). BSc Computer Science, Second Class Honours Upper Division, Karatina University (Aug 2022 – Nov 2026). Builds relational backends, state-machine and webhook-safe payment systems, and speech, dense-vector retrieval & CNN machine-learning pipelines. Open to Full-Stack/Backend, AI & ML Systems, and Fintech/API roles (Nairobi hybrid or remote).
 
-## Direct hiring & outreach
-- Email: kibetk800@gmail.com (mailto:kibetk800@gmail.com)
-- WhatsApp: +254 790 433 569 — https://wa.me/254790433569
-- Phone: tel:+254790433569
-- Current CV (PDF): https://ekksecutive.dev/assets/Emmanuel-Kenneth-Kibet-CV.pdf
-- GitHub (verified public code): https://github.com/ekks09
-- Portfolio: https://ekksecutive.dev/ (sections: #projects, #hire-me, #code)
+## Primary links (in portfolio priority order)
+1. CV (preview / PDF): https://ekksecutive.dev/assets/Emmanuel-Kenneth-Kibet-CV.pdf
+2. Hire Me / direct outreach: https://ekksecutive.dev/#hire-me
+   - Email: kibetk800@gmail.com (mailto:kibetk800@gmail.com)
+   - WhatsApp: +254 790 433 569 — https://wa.me/254790433569
+   - Phone: tel:+254790433569
+3. GitHub repository: https://github.com/ekks09/ekksecutive.dev (profile: https://github.com/ekks09)
 
-## Lead case studies (in portfolio order)
+Additional portfolio sections: Featured Systems (https://ekksecutive.dev/#projects) and GitHub & Code Proof (https://ekksecutive.dev/#code).
+
+## Lead case studies (1 → 2 → 3 order)
 1. VAYUMA — https://github.com/ekks09/VAYUMA (app root: `VAYUMA_8/vayuma/`)
    - Multi-role agribusiness platform & installable EN/SW PWA across 19 stakeholder roles; PHP + relational MySQL with `INFORMATION_SCHEMA`-guarded migrations (`database/migrations/*`) and composite scale indexes (`2026_12_db_indexes_for_scale.sql`).
    - Payment orchestration: Safaricom Daraja PayBill STK Push (`mpesa_stkpush.php` → `mpesa_callback.php`) for orders & memberships, plus Paystack recurring plans (`lib/paystack*`, `paystack_subscription_webhook.php`, `includes/payment_gate.php`).
@@ -30,10 +32,10 @@
    - CloudFactory (AI model training & evaluation): image annotation & data labelling, LLM rubric evaluation, prompt engineering, dataset QA & consensus review.
 
 ## Additional builds & experience
-- Mboka — private FastAPI + managed PostgreSQL worker-matching platform (profiles, jobs, match state, REST boundaries); code walkthrough available on a call.
+- Mboka — private FastAPI + managed PostgreSQL worker-matching backend (profiles, jobs, match state, REST boundaries); code walkthrough available on a call.
 - Streamly — https://github.com/ekks09/Streamly — Streamlit + LangChain + OpenAI developer copilot with session-state conversational memory and docs-grounded widget snippets.
 - ICT Authority of Kenya — ICT Intern (5 May – 31 Jul 2025): first-line end-user support, workstation configuration & preventive maintenance, Cisco Packet Tracer VLAN/routing labs, internal Leave Management System development & testing, incident documentation.
-- Bonus WebGL lab (not a hiring case study): https://ekksecutive.dev/ken-creations.html — KEN_CREATIONS open-world Three.js r160 shooter in https://github.com/ekks09/ekksecutive.dev (seeded fBm terrain, GLSL water/sky, instanced flora, shared OBB/cylinder movement & hitscan colliders, drone weak-point AI, WebAudio, true-North radar).
 
 ## Verification notes
 - Claims are grounded in the current CV and public repository source/docs; no guessed social profiles, uptime percentages, model accuracies or latency benchmarks are published. Staging systems remain gated on legal, security and end-to-end provider sign-off.
+- Standalone experimental WebGL files retained in the repository are intentionally unlinked from the portfolio and excluded from this profile index.

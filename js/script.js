@@ -1,12 +1,12 @@
 /* ============================================================
-   ekksecutive.dev — Full-Stack, Fintech & AI/ML portfolio
-   Interactions (zero dependencies, zero build step):
-     · hire-first nav + active section + mobile menu
-     · hero typewriter & fail-open scroll reveal
+   Emmanuel Kenneth Kibet — ekksecutive.dev
+   Full-Stack, AI & Machine Learning portfolio (zero dependencies)
+     · primary nav (CV -> Hire Me -> GitHub) + active section + mobile menu
+     · fail-open scroll reveal & battery-aware sky-stage pause offscreen
      · per-case ARIA tabs with spring glider + panel transitions
      · 3-stage packet-flow buses (hover / focus / tab / scroll-linked)
-     · expandable invariant drawers & micro-visual triggers
-     · tactile pointer catch-lights (fine pointers only)
+     · expandable invariant drawers & SVG micro-visual triggers
+     · tactile pointer offsets (fine pointers only)
      · inquiry presets -> subject + draft + mailto + WhatsApp
      · one-click copy (email, phone, composed draft) w/ "Copied" state
    Honors prefers-reduced-motion and visibilitychange throughout.
@@ -121,65 +121,24 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* ---------------- Hero typewriter (visual; .sr-only carries text) ---------------- */
-  var typeEl = document.getElementById("typewriter");
-  var typeLines = [
-    "relational APIs · state machines · ledgers",
-    "HMAC webhooks · idempotency · signed URLs",
-    "Whisper ASR · pgvector top-k · Qwen 2.5",
-    "TensorFlow CNN · LLM rubric eval · QA"
-  ];
-  function initTypewriter() {
-    if (!typeEl) return;
-    var lineIdx = 0;
-    var charIdx = typeLines[0].length;
-    var deleting = false;
-    var timer = null;
-
-    function stop() {
-      clearTimeout(timer);
-      typeEl.textContent = typeLines[0];
-      lineIdx = 0;
-      charIdx = typeLines[0].length;
-      deleting = false;
-    }
-    function schedule(fn, ms) {
-      clearTimeout(timer);
-      timer = setTimeout(fn, ms);
-    }
-    function tick() {
-      if (reduceMotion) { stop(); return; }
-      if (document.hidden) { schedule(tick, 600); return; }
-      var line = typeLines[lineIdx];
-      if (!deleting) {
-        charIdx++;
-        typeEl.textContent = line.slice(0, charIdx);
-        if (charIdx >= line.length) {
-          deleting = true;
-          schedule(tick, lineIdx === 0 ? 2400 : 1900);
-          return;
-        }
-        schedule(tick, 28 + Math.random() * 36);
-      } else {
-        charIdx--;
-        typeEl.textContent = line.slice(0, Math.max(0, charIdx));
-        if (charIdx <= 0) {
-          deleting = false;
-          lineIdx = (lineIdx + 1) % typeLines.length;
-          schedule(tick, 380);
-          return;
-        }
-        schedule(tick, 13);
-      }
-    }
-    if (reduceMotion) stop();
-    else schedule(tick, 1800);
-    onMotionChange(function (reduced) {
-      if (reduced) stop();
-      else schedule(tick, 800);
-    });
+  /* ---------------- Battery-aware ambient sky ----------------
+     Pause composited Blood Moon / mist / raptor animations whenever
+     the document is hidden or the hero sky plane is offscreen. */
+  var skyStage = document.querySelector(".sky-stage");
+  var heroSec = document.getElementById("home");
+  var heroInView = true;
+  function syncSkyPause() {
+    if (!skyStage) return;
+    skyStage.classList.toggle("is-paused", document.hidden || !heroInView || reduceMotion);
   }
-  initTypewriter();
+  if (skyStage && heroSec && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      heroInView = entries[0].isIntersecting;
+      syncSkyPause();
+    }, { threshold: 0.02 }).observe(heroSec);
+  }
+  document.addEventListener("visibilitychange", syncSkyPause);
+  onMotionChange(syncSkyPause);
 
   /* ---------------- Fail-open scroll reveal ---------------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
@@ -580,10 +539,10 @@
   var PRESETS = {
     "fullstack": {
       label: "Full-Stack / Backend",
-      subject: "Full-Stack / Backend opportunity — Emmanuel Kibet",
-      wa: "Hi Emmanuel — Full-Stack / Backend inquiry: I saw your portfolio (VAYUMA & ORIS) and would like to talk about a role on our team.",
+      subject: "Full-Stack / Backend opportunity — Emmanuel Kenneth Kibet",
+      wa: "Hello Emmanuel — Full-Stack / Backend inquiry: I saw your portfolio (VAYUMA & ORIS) and would like to talk about a role on our team.",
       body: [
-        "Hi Emmanuel,",
+        "Hello Emmanuel,",
         "",
         "I came across ekksecutive.dev while hiring for a Full-Stack / Backend engineering role.",
         "",
@@ -599,10 +558,10 @@
     },
     "ai-ml": {
       label: "AI & ML Systems",
-      subject: "AI & ML Systems opportunity — Emmanuel Kibet",
-      wa: "Hi Emmanuel — AI & ML Systems inquiry: I'd like to discuss your ORIS speech/vector pipeline, CNN work and CloudFactory model evaluation experience.",
+      subject: "AI & ML Systems opportunity — Emmanuel Kenneth Kibet",
+      wa: "Hello Emmanuel — AI & ML Systems inquiry: I'd like to discuss your ORIS speech/vector pipeline, CNN work and CloudFactory model evaluation experience.",
       body: [
-        "Hi Emmanuel,",
+        "Hello Emmanuel,",
         "",
         "I reviewed your AI/ML case study (ORIS + CNN & CloudFactory evaluation) and would like to discuss an AI / ML systems opening.",
         "",
@@ -618,10 +577,10 @@
     },
     "fintech": {
       label: "Fintech & APIs",
-      subject: "Fintech / Backend APIs opportunity — Emmanuel Kibet",
-      wa: "Hi Emmanuel — Fintech & Backend APIs inquiry: I'd like to discuss M-Biashara's state machines, idempotent webhooks & double-entry ledger, or VAYUMA's M-Pesa/Paystack flows.",
+      subject: "Fintech / Backend APIs opportunity — Emmanuel Kenneth Kibet",
+      wa: "Hello Emmanuel — Fintech & Backend APIs inquiry: I'd like to discuss M-Biashara's state machines, idempotent webhooks & double-entry ledger, or VAYUMA's M-Pesa/Paystack flows.",
       body: [
-        "Hi Emmanuel,",
+        "Hello Emmanuel,",
         "",
         "I reviewed M-Biashara (Django 5 / DRF) and VAYUMA's payment flows and would like to talk about a Fintech / Backend APIs role.",
         "",
@@ -637,10 +596,10 @@
     },
     "walkthrough": {
       label: "Architecture Walkthrough",
-      subject: "Technical walkthrough request — Emmanuel Kibet",
-      wa: "Hi Emmanuel — I'd like to schedule a short live architecture & code walkthrough of your systems.",
+      subject: "Technical walkthrough request — Emmanuel Kenneth Kibet",
+      wa: "Hello Emmanuel — I'd like to schedule a short live architecture & code walkthrough of your systems.",
       body: [
-        "Hi Emmanuel,",
+        "Hello Emmanuel,",
         "",
         "Could we schedule a 20–30 minute live architecture & code walkthrough?",
         "",
@@ -680,7 +639,7 @@
 
   function resolveSubject(preset, project) {
     if (project) {
-      return preset.label + " · " + project.replace(/\s+/g, " ").slice(0, 90) + " — Emmanuel Kibet";
+      return preset.label + " · " + project.replace(/\s+/g, " ").slice(0, 90) + " — Emmanuel Kenneth Kibet";
     }
     return preset.subject;
   }
@@ -745,7 +704,7 @@
       var suffix = activeProject ? " · focus: " + activeProject : "";
       if (shouldRewrite) {
         setFormNote("", "Preset <strong>" + escapeHtml(preset.label) + "</strong>" + escapeHtml(suffix) +
-          " applied — subject, draft, email &amp; WhatsApp links updated. Add your name &amp; email, then transmit or copy.");
+          " applied — subject, draft, email &amp; WhatsApp links updated. Add your name &amp; email, then open the email draft or copy it.");
       } else {
         setFormNote("", "Preset <strong>" + escapeHtml(preset.label) + "</strong> selected; your edited message was preserved (use <em>↺ reapply preset template</em> to reset).");
       }
@@ -810,7 +769,7 @@
 
   /* Seed default preset */
   applyPreset("fullstack", { force: true, announce: false });
-  setFormNote("", "Opens your mail app pre-addressed to <strong>" + EMAIL + "</strong> — or use <em>copy draft</em> for Gmail / Outlook on the web.");
+  setFormNote("", "Opens your mail application addressed to <strong>" + EMAIL + "</strong> — or use <em>Copy draft</em> for Gmail or Outlook on the web.");
 
   /* One-click copy: email, phone, full draft */
   bindCopyButton(document.getElementById("copy-email"), EMAIL, "email (" + EMAIL + ")");
@@ -878,10 +837,10 @@
 
       setFormNote(
         "is-success",
-        "✓ Email draft prepared for <strong>" + escapeHtml(EMAIL) + "</strong>. " +
-        'If your mail app did not open, <a href="' + safeHref + '">open the prefilled email ↗</a> or use <em>copy draft</em>.'
+        "Email draft prepared for <strong>" + escapeHtml(EMAIL) + "</strong>. " +
+        'If your mail app did not open, <a href="' + safeHref + '">open the prefilled email ↗</a> or use <em>Copy draft</em>.'
       );
-      toast("Opening prefilled email draft →");
+      toast("Opening your prefilled email draft");
 
       /* Hand off via a temporary anchor (avoids losing page state in SPA-less browsers) */
       var handoff = document.createElement("a");
