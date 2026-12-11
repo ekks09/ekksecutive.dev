@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EKKS Creations — 3D Open-World Sandbox</title>
+  <meta name="description" content="A playable third-person shooter and vehicle sandbox built with Three.js and WebGL. Explore a night city, drive, and take on roaming bots." />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090b'/><text x='50' y='68' font-size='52' font-family='monospace' fill='%2310b981' text-anchor='middle'>EK</text></svg>" />
+  <link rel="stylesheet" href="game.css" />
+  <!-- Three.js r160, vendored locally (MIT) so the sandbox needs no CDN
+       round-trip and still works offline. See game/vendor/three.LICENSE. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ================= HUD ================= -->
+    <div id="hud" hidden>
+      <div id="damage-vignette"></div>
+
+      <div id="crosshair" aria-hidden="true">
+        <span class="ch ch-t"></span><span class="ch ch-b"></span>
+        <span class="ch ch-l"></span><span class="ch ch-r"></span>
+        <span class="ch-dot"></span>
+      </div>
+      <div id="hitmarker" aria-hidden="true"><span></span><span></span></div>
+
+      <div class="hud-panel" id="hud-topleft">
+        <div class="health-row">
+          <div class="health-bar"><div id="health-fill"></div></div>
+          <span id="health-text">100</span>
+        </div>
+        <div class="kills-row">ELIMINATIONS <strong id="kills">0</strong></div>
+      </div>
+
+      <canvas id="radar" width="150" height="150" aria-label="Radar"></canvas>
+
+      <div class="hud-panel" id="hud-bottomright">
+        <div class="wheel" aria-label="Weapon wheel">
+          <div class="wheel-slot active" data-w="0"><span class="wheel-key">1</span><span class="wheel-name">PISTOL</span></div>
+          <div class="wheel-slot" data-w="1"><span class="wheel-key">2</span><span class="wheel-name">RIFLE</span></div>
+          <div class="wheel-slot" data-w="2"><span class="wheel-key">3</span><span class="wheel-name">SNIPER</span></div>
+        </div>
+        <div class="ammo-row">
+          <span id="weapon-name">Pistol</span>
+          <span id="ammo">12</span>
+          <span id="reload-indicator" hidden>RELOADING…</span>
+        </div>
+      </div>
+
+      <div id="vehicle-tag" hidden>🚗 IN VEHICLE — E TO EXIT</div>
+      <div id="toast" hidden></div>
+      <div class="hud-hint" id="hud-hint">WASD move · Mouse aim · Click shoot · E vehicle · 1/2/3 weapons · R reload · Shift sprint · Space jump · H hints</div>
+    </div>
+
+    <div id="top-actions">
+      <button id="mute-btn" type="button" title="Toggle sound (M)" aria-label="Toggle sound">🔊</button>
+      <button id="exit-btn" class="ghost-btn" type="button" data-exit title="Close sandbox and return to the portfolio">✕ Exit</button>
+    </div>
+
+    <!-- ================= TOUCH CONTROLS ================= -->
+    <div id="touch-controls" hidden>
+      <div id="stick-left" class="stick" aria-hidden="true"><div class="stick-knob"></div></div>
+      <div id="stick-right" class="stick" aria-hidden="true"><div class="stick-knob"></div></div>
+      <div class="touch-buttons">
+        <button id="btn-fire" type="button">FIRE</button>
+        <button id="btn-jump" type="button">JUMP</button>
+        <button id="btn-enter" type="button">ENTER</button>
+        <button id="btn-weapon" type="button">WEAPON</button>
+      </div>
+    </div>
+
+    <!-- ================= OVERLAYS ================= -->
+    <div id="start-overlay" class="overlay">
+      <div class="overlay-card">
+        <p class="overlay-kicker">EKKS CREATIONS</p>
+        <h1>3D Open-World Sandbox</h1>
+        <p class="overlay-sub">Third-person shooter &amp; vehicle sandbox. Explore the night city, drive the emerald cruiser, and take on roaming bots.</p>
+        <div class="controls-grid">
+          <div><kbd>WASD</kbd> Move / drive</div>
+          <div><kbd>Mouse</kbd> Look &amp; aim</div>
+          <div><kbd>Click</kbd> Shoot</div>
+          <div><kbd>E</kbd> Enter / exit vehicle</div>
+          <div><kbd>1–3</kbd> Weapons</div>
+          <div><kbd>R</kbd> Reload</div>
+          <div><kbd>Shift</kbd> Sprint</div>
+          <div><kbd>Space</kbd> Jump</div>
+        </div>
+        <button id="start-btn" class="play-btn" type="button">▶ Click to play</button>
+        <p class="overlay-note">Best on desktop with mouse &amp; keyboard · Touch controls on mobile</p>
+        <button class="link-btn" type="button" data-exit>← Back to portfolio</button>
+        <p class="overlay-note" id="load-error" hidden>⚠ Couldn't load the 3D engine — check your connection and reload the page.</p>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay" hidden>
+      <div class="overlay-card">
+        <h2>Paused</h2>
+        <p class="overlay-sub">Pointer unlocked.</p>
+        <button id="resume-btn" class="play-btn" type="button">Resume</button>
+        <button class="link-btn" type="button" data-exit>← Back to portfolio</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // If the Three.js CDN fails, tell the player instead of hanging on a black screen.
+    window.__gameBooted = false;
+    setTimeout(function () {
+      if (!window.__gameBooted) {
+        var note = document.getElementById("load-error");
+        if (note) note.hidden = false;
+      }
+    }, 9000);
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -13,7 +13,9 @@ applications, APIs and AI solutions with Python, FastAPI and JavaScript.
 - Dark modern design, scroll-reveal animations, active-section highlighting
 - Accessible: skip link, semantic landmarks, keyboard focus styles, reduced-motion support
 - Downloadable CV (PDF) and a contact form that opens the visitor's email app
+- A **playable 3D open-world sandbox** (`game/`) launched on demand in a fullscreen modal
 - No build step, no dependencies — plain HTML, CSS and JavaScript
+- Theme: Obsidian & Emerald (`#09090B` / `#121215` / `#10B981` / `#FAFAFA`)
 
 ## Project structure
 
@@ -24,9 +26,55 @@ applications, APIs and AI solutions with Python, FastAPI and JavaScript.
 │   ├── css/style.css                 # All styling (colours in :root at the top)
 │   ├── js/main.js                    # Nav, scroll animations, footer year
 │   └── Emmanuel-Kenneth-Kibet-CV.pdf # CV linked from the hero + contact sections
+├── game/                             # Self-contained 3D sandbox (loaded only on demand)
+│   ├── index.html                    # Game viewport, HUD, touch controls
+│   ├── game.css                      # HUD, radar, weapon wheel, dual-stick UI
+│   ├── game.js                       # Three.js third-person shooter & vehicle engine
+│   └── vendor/three.module.js        # Three.js r160 (MIT), vendored — no CDN needed
 ├── .nojekyll                         # Tells GitHub Pages to serve files as-is
 └── README.md
 ```
+
+## The 3D sandbox
+
+The game is deliberately **not part of the portfolio's initial load**: `index.html` ships
+only the launcher card, and `game/index.html` is pulled into an `<iframe>` the first time a
+visitor clicks *Launch Interactive Sandbox*. Closing the modal unloads the frame
+(`src="about:blank"`), which stops the render loop — so the portfolio stays instant and
+nothing runs in the background.
+
+- **Engine:** Three.js r160 as an ES module, vendored in `game/vendor/` so there is no
+  third-party request and it works offline.
+- **World:** seeded night city — instanced buildings with emissive window facades, street
+  lamps with additive glow sprites, trees, crates and barriers, all collision-aware.
+- **Player:** third-person over-the-shoulder rig, walk/sprint/jump, three weapons
+  (pistol / rifle / sniper) with hitscan raycasting, headshot multipliers, tracers,
+  muzzle flash, particles, reload and recoil.
+- **Vehicles:** drivable emerald cruiser with steering, wheel spin, headlights and underglow.
+- **AI:** eight roaming bots that wander, chase, melee, die and respawn on a timer.
+- **HUD:** health, ammo, weapon wheel, live radar, damage vignette, hit markers — all in the
+  portfolio palette.
+- **Input:** pointer-lock mouse + keyboard on desktop; dual virtual sticks and on-screen
+  buttons on touch devices.
+- **Audio:** synthesised with the Web Audio API (no audio files), mutable with **M**.
+
+### Controls
+
+| Action | Desktop | Mobile |
+| --- | --- | --- |
+| Move / drive | `W` `A` `S` `D` | left stick |
+| Look / aim | mouse | right stick |
+| Shoot | left click | **FIRE** |
+| Aim down sights | right click | — |
+| Enter / exit vehicle | `E` | **ENTER** |
+| Switch weapon | `1` `2` `3`, `Q`, wheel | **WEAPON** |
+| Reload | `R` | automatic when empty |
+| Sprint / brake | `Shift` / `Space` | — |
+| Jump | `Space` | **JUMP** |
+| Mute / hints / pause | `M` / `H` / `Esc` | speaker button |
+
+Press **Esc** (or the **✕ Exit** button) to pause; press it again to leave the sandbox and
+return to the portfolio.
 
 ## Customise it
 

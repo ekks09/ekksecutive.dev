@@ -194,7 +194,37 @@ Karatina University — BSc CS, Upper Division
       <div class="container">
         <p class="section-eyebrow reveal">03 — Projects</p>
         <h2 class="reveal">Things I've built</h2>
-        <p class="section-lead reveal">A selection of projects spanning AI, web platforms, APIs and machine learning.</p>
+        <p class="section-lead reveal">A selection of projects spanning AI, web platforms, APIs and machine learning — including a fully playable 3D game you can launch right here.</p>
+
+        <article class="project-card featured reveal">
+          <div class="featured-main">
+            <p class="project-kicker"><span class="live-badge">Interactive · Playable in browser</span></p>
+            <h3>EKKS Creations — 3D Open-World Sandbox</h3>
+            <p>
+              A third-person shooter &amp; vehicle sandbox built with Three.js and WebGL. Explore a
+              night city, drive the emerald cruiser, switch between pistol, rifle and sniper, and
+              take on roaming bots — with a live radar, weapon wheel and full touch controls.
+              No downloads, no installs: it runs entirely in your browser.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Three.js</li><li>WebGL</li><li>JavaScript ES Modules</li><li>Pointer Lock</li><li>Touch Controls</li>
+            </ul>
+            <button class="btn" id="launchGameBtn" type="button">▶ Launch Interactive Sandbox</button>
+          </div>
+          <div class="featured-side">
+            <h4>Controls</h4>
+            <ul class="game-controls">
+              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move / drive</li>
+              <li><kbd>Mouse</kbd> Look &amp; aim</li>
+              <li><kbd>Click</kbd> Shoot</li>
+              <li><kbd>E</kbd> Enter / exit vehicle</li>
+              <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Weapons</li>
+              <li><kbd>R</kbd> Reload · <kbd>Shift</kbd> Sprint</li>
+              <li><kbd>Space</kbd> Jump</li>
+            </ul>
+            <p class="featured-note">Mobile supported — dual virtual sticks.</p>
+          </div>
+        </article>
 
         <div class="projects-grid">
           <article class="project-card reveal">
@@ -406,6 +436,24 @@ Karatina University — BSc CS, Upper Division
       <p class="footer-note">Built with HTML, CSS &amp; JavaScript · <a href="#top">Back to top ↑</a></p>
     </div>
   </footer>
+
+  <!-- ============ 3D SANDBOX MODAL (loaded only on demand) ============ -->
+  <div class="modal-overlay" id="gameModal" hidden role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="gameModalTitle">EKKS Creations — 3D Open-World Sandbox</h3>
+        <button class="modal-close" id="gameModalClose" type="button" aria-label="Close game">✕</button>
+      </div>
+      <iframe
+        class="game-frame"
+        id="gameFrame"
+        title="EKKS Creations 3D Open-World Sandbox"
+        allow="fullscreen; gamepad; autoplay; pointer-lock"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+  </div>
 
   <script src="assets/js/main.js" defer></script>
 </body>

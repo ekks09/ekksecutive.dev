@@ -85,4 +85,53 @@
     );
     sections.forEach(function (s) { spy.observe(s.section); });
   }
+
+  /* ---------- Game modal lifecycle ----------
+     The game lives in game/ and is loaded into the iframe ONLY when
+     the visitor clicks "Launch". Closing unloads it (src reset) so
+     the portfolio itself stays fast and the game loop stops. */
+  var launchBtn = document.getElementById("launchGameBtn");
+  var gameModal = document.getElementById("gameModal");
+  var gameFrame = document.getElementById("gameFrame");
+  var gameClose = document.getElementById("gameModalClose");
+  var lastFocused = null;
+
+  function openGame() {
+    if (!gameModal || !gameFrame) return;
+    lastFocused = document.activeElement;
+    gameModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    gameFrame.src = "game/index.html";
+    if (gameClose) gameClose.focus();
+  }
+
+  function closeGame() {
+    if (!gameModal || !gameFrame) return;
+    gameModal.hidden = true;
+    document.body.style.overflow = "";
+    gameFrame.src = "about:blank"; // unload game, stop its render loop
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  if (launchBtn) launchBtn.addEventListener("click", openGame);
+
+  // The game posts this when the player presses "Exit" inside the sandbox.
+  window.addEventListener("message", function (e) {
+    if (!e.data || e.data.type !== "ekks-close-sandbox") return;
+    if (gameModal && !gameModal.hidden) closeGame();
+  });
+  if (gameClose) gameClose.addEventListener("click", closeGame);
+  if (gameModal) {
+    gameModal.addEventListener("click", function (e) {
+      if (e.target === gameModal) closeGame();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || gameModal.hidden) return;
+      // Let Esc exit pointer lock inside the game first, so one press
+      // pauses the game instead of dumping the player out of the sandbox.
+      var lock = gameFrame.contentDocument && gameFrame.contentDocument.pointerLockElement;
+      if (lock) return;
+      closeGame();
+    });
+  }
 })();
